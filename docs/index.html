@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
 <style>
   :root {
     --bg: #f6f3ee;
@@ -192,7 +191,70 @@
   term.addEventListener("click", () => { if (!window.getSelection().toString()) input.focus(); });
   chips.forEach((b) => b.addEventListener("click", () => run(b.textContent)));
 
+  // CheerpJ's loader comes from its own server. Ad blockers, VPNs and school
+  // networks sometimes block it, so load it by hand and notice when that fails.
+  const LOADER = "https://cjrtnc.leaningtech.com/5.0/loader.js";
+
+  function loadScript(src, ms) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      const timer = setTimeout(() => { s.remove(); reject(new Error("timed out")); }, ms);
+      s.src = src;
+      s.onload = () => { clearTimeout(timer); resolve(); };
+      s.onerror = () => { clearTimeout(timer); s.remove(); reject(new Error("blocked")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function loadCheerpJ() {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        await loadScript(attempt === 1 ? LOADER : LOADER + "?retry=" + attempt, 15000);
+        if (typeof cheerpjInit === "function") return true;
+      } catch (e) { /* try again */ }
+    }
+    return false;
+  }
+
+  // A real session, recorded from the same program, for browsers that can't run Java.
+  const RECORDING = [
+    ["what is 12 plus 8 times 2", "28"],
+    ["square root of 16", "4"],
+    ["20% of 50", "10"],
+    ["ans * 2", "20"],
+    ["2pi", "6.28318530717959"],
+    ["sin(30)", "0.5"],
+    ["5 / 0", "Error: Division by zero"],
+    ["history", "1: what is 12 plus 8 times 2 = 28\n2: square root of 16 = 4\n3: 20% of 50 = 10\n4: ans * 2 = 20\n5: 2pi = 6.28318530717959\n6: sin(30) = 0.5"],
+  ];
+
+  async function playRecording(reason) {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    log.textContent = "";
+    add(reason + "\n", "err");
+    add("Showing a recorded session of the same program instead. To try it yourself, turn off your ad blocker or VPN for this page, or open it in Chrome, Firefox or Safari.\n\n", "dim");
+    add("This is the cakedCalc. Type an expression, 'help' for a list of commands, or 'quit' to exit.\n");
+    for (const [cmd, result] of RECORDING) {
+      add("> ");
+      const typed = document.createElement("span");
+      typed.className = "in";
+      log.appendChild(typed);
+      for (const ch of cmd) { typed.textContent += ch; scrollDown(); await sleep(45); }
+      add("\n");
+      await sleep(250);
+      add(result + "\n", result.startsWith("Error: ") ? "err" : "");
+      scrollDown();
+      await sleep(700);
+    }
+    promptEl.textContent = "> ";
+    input.placeholder = "Recording only. Java couldn't start here.";
+  }
+
   (async () => {
+    if (!(await loadCheerpJ())) {
+      playRecording("Your browser or network blocked the Java runtime (cjrtnc.leaningtech.com), so the live calculator can't start.");
+      return;
+    }
     try {
       await cheerpjInit({ version: 17, status: "none" });
       const dir = location.pathname.replace(/[^/]*$/, "");
@@ -204,8 +266,7 @@
       chips.forEach((b) => (b.disabled = false));
       input.focus();
     } catch (err) {
-      log.textContent = "";
-      add("Couldn't start Java in this browser: " + (err && err.message ? err.message : err) + "\n", "err");
+      playRecording("Couldn't start Java in this browser: " + (err && err.message ? err.message : err));
     }
   })();
 </script>
