@@ -11,7 +11,7 @@ It's a calculator that lets you type in english expressions (um thats all pretty
 CakedCalc understands:
 
 Operators
-- +  -  *  /       add, subtract, multiply, divide
+- `+  -  *  /`       add, subtract, multiply, divide
 - %                remainder (mod), e.g. 10 % 3 = 1
 - ^                power, e.g. 2 ^ 10
 - ( )              parentheses, e.g. (2 + 3) * 4
