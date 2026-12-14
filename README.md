@@ -1,53 +1,48 @@
 # cakedCalc
 
-A command-line calculator in Java. Type a math expression, or plain-English phrasing, and get the answer.
+It's a calculator that lets you type in english expressions (um thats all pretty basic tbh)
 
-**Try it in your browser:** https://alloyfoot.github.io/cakedCalc/
-
-```
-> 2 + 3 * 4
-14
-> what is 12 plus 8 times 2
-28
-> what is the square root of 16?
-4
-> (2 + 3) * 4
-20
-```
+**Web demo:** https://alloyishere.github.io/cakedCalc/
 
 ## Features
 
-- Operators: `+  -  *  /  %  ^` with correct precedence
-- Parentheses and unary minus: `-(2 + 3)`, `3 * -2`
-- Functions: `sqrt`, `abs`, `sin`, `cos`, `tan`, `log`, `ln`, `round`, `asin`, `acos`, `atan`, `exp`
-- Constants: `pi`, `e`
-- Plain-English input: `plus`, `minus`, `times`, `divided by`, `mod`, `squared`, `cubed`, `to the power of`
-- Function phrases: `square root of 16`, `absolute value of -5`, `sine of 30`
-- Readable error messages instead of crashes
-- Implicit multiplication: `2pi`, `2(3 + 4)`, `(1 + 2)(3 + 4)`
-- `ans` reuses the last result: `6 * 7` then `ans + 1`
-- Implicit multiplication: `2pi`, `2(3 + 4)`, `(1 + 2)(3 + 4)`
-- Percent phrases: `20% of 50`, `15 percent of 80`
 
-## Requirements
+(js copy pasted it from the `help` menu XD):
+CakedCalc understands:
 
-- Java 17 or newer (developed on Java 21)
+Operators
+- +  -  *  /       add, subtract, multiply, divide
+- %                remainder (mod), e.g. 10 % 3 = 1
+- ^                power, e.g. 2 ^ 10
+- ( )              parentheses, e.g. (2 + 3) * 4
+- 2pi, 2(3 + 4)    implicit multiplication
 
-## Build and run
+Plain English
+- what is, what's, calculate, compute, solve   (optional, at the start)
+- plus, minus, times, multiplied by, divided by
+- to the power of, mod, modulo, squared, cubed
+- X% of Y, X percent of Y                      e.g. 20% of 50
+- square root of, absolute value of, sine of, cosine of,
+- tangent of, log of, natural log of           e.g. square root of 16
 
-```
-javac src/CakedCalc.java
-java -cp src CakedCalc
-```
+Functions (trig uses degrees, not radians)
+- sqrt  abs  round  exp
+- sin  cos  tan  asin  acos  atan
+- log (base 10)  ln (natural log)
 
-Type `help` to list every operator, phrase, function and command.
-Type `history` to show this session's calculations, numbered.
-Type `clear` to clear the history and reset `ans` to 0.
-Type `quit` to exit.
+Constants
+- pi, e, ans (your last answer)
+
+
+
+- `help`: shows all functions and features
+- `history` shows history
+- `clear`: clears history
+- `quit`: quits the program
 
 ## How it works
 
-cakedCalc is a recursive descent parser. Input is first normalized (English words become symbols), then parsed by a chain of methods where each one handles a tighter-binding level of the grammar:
+First thing that happens is that the input is converted into symbols, then parsed by methods, with each method handling a tighter-binding level of the grammar:
 
 ```
 expression := term (('+' | '-') term)*
@@ -57,28 +52,20 @@ power      := primary ('^' unary)?
 primary    := number | '(' expression ')' | name | name '(' expression ')'
 ```
 
-## Known limits
+## Limits
 
-- Trig functions use **degrees**, not radians.
-- Numbers must be digits. Spelled-out numbers like "twelve" are not supported.
-- Function phrases grab one number or one parenthesized group: `square root of 16 plus 9` means `sqrt(16) + 9`. Use parentheses for `sqrt(16 + 9)`.
-- Results are shown to 15 significant digits.
-- Implicit multiplication is evaluated left to right, so `10 / 2pi` means `(10 / 2) * pi`. Use parentheses for `10 / (2pi)`.
+- Trig uses degrees
+- cant spell out numbers (ex. twelve instead of 12)
+- MAKE SURE U USE PARENTHESES IF U WANNA ADD THINGS IN FUNCTIONS (ex. square root of (16 + 9) rahter than square root of 16 + 9)
+- answer to 15 sig figs.
+- Implicit multiplication from left to right
 - Scientific notation like `2e3` is not supported.
-- `ans` is only remembered during the current session.
-- Implicit multiplication is evaluated left to right, so `10 / 2pi` means `(10 / 2) * pi`. Use parentheses for `10 / (2pi)`.
-- Scientific notation like `2e3` is not supported.
-- Percentages only work in the form `X% of Y`. A bare `%` means modulo.
+- Percentages only work in the form `X% of Y`. alone its modulus.
 
 ## Author
 
-Made by Ved Patel for Hack Club.
+Made by Ved Patel (Alloy) for Hack Club.
+
 ## Web demo
 
-The [web demo](https://alloyfoot.github.io/cakedCalc/) runs the real Java program in the browser using [CheerpJ](https://cheerpj.com/). GitHub Pages serves it from the `docs` folder. `demo/DemoBridge.java` feeds typed lines into `main()`, because browsers can't type into `System.in`.
-
-After changing `CakedCalc.java`, rebuild the demo's jar from the project root:
-
-```
-sh demo/build.sh
-```
+The [web demo](https://alloyishere.github.io/cakedCalc/) runs the real Java program in the browser using [CheerpJ](https://cheerpj.com/).
