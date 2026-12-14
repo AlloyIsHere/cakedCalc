@@ -21,9 +21,9 @@ Plain English
 - what is, what's, calculate, compute, solve   (optional, at the start)
 - plus, minus, times, multiplied by, divided by
 - to the power of, mod, modulo, squared, cubed
-- X% of Y, X percent of Y                      e.g. 20% of 50
+- X% of Y, X percent of Y
 - square root of, absolute value of, sine of, cosine of,
-- tangent of, log of, natural log of           e.g. square root of 16
+- tangent of, log of, natural log of
 
 Functions (trig uses degrees, not radians)
 - sqrt  abs  round  exp
@@ -37,7 +37,7 @@ Constants
 
 - `help`: shows all functions and features
 - `history` shows history
-- `clear`: clears history
+- `clear`: clears history and ans
 - `quit`: quits the program
 
 ## How it works
